@@ -38,13 +38,15 @@
     #homePage {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: calc(100vh - 60px);
-      padding: 0 20px;
+      min-height: 100vh;
+      padding: 0;
     }
 
     #homePage.hidden { display: none; }
+
+    #homeNav {
+      align-self: flex-start;
+    }
 
     .home-logo {
       margin-bottom: 36px;
@@ -544,7 +546,7 @@
       <a href="#" onclick="browseAll(); return false">Index</a>
     </nav>
 
-    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 0px;">
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; padding:0 20px;">
       <div class="home-logo" onclick="browseAll()">
         <h1>
           <span class="l-blue">J</span><span class="l-red">e</span><span class="l-yellow">s</span><span class="l-blue">s</span><span class="l-green">i</span><span class="l-red">c</span><span class="l-blue">a</span>
