@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jessica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fff;
+      color: #202124;
+      min-height: 100vh;
+    }
+
+    /* ─── Top Nav ─── */
+    nav {
+      display: flex;
+      gap: 24px;
+      padding: 20px 28px;
+      font-size: 15px;
+    }
+
+    nav a {
+      color: #202124;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.15s;
+    }
+
+    nav a:hover { opacity: 0.6; }
+
+    /* ─── Home Page ─── */
+    #homePage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 60px);
+      padding: 0 20px;
+    }
+
+    #homePage.hidden { display: none; }
+
+    .home-logo {
+      margin-bottom: 36px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .home-logo h1 {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 96px;
+      font-weight: 400;
+      letter-spacing: -1px;
+    }
+
+    .home-logo .l-blue   { color: #4285f4; }
+    .home-logo .l-red    { color: #ea4335; }
+    .home-logo .l-yellow { color: #fbbc05; }
+    .home-logo .l-green  { color: #34a853; }
+
+    /* ─── Search Bar (shared) ─── */
+    .search-wrap {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 48px;
+      border: 1px solid #dfe1e5;
+      border-radius: 24px;
+      padding: 0 18px;
+      background: #fff;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .search-bar:hover,
+    .search-bar:focus-within {
+      box-shadow: 0 1px 6px rgba(32,33,36,0.18);
+      border-color: rgba(223,225,229,0);
+    }
+
+    .search-bar svg {
+      width: 18px;
+      height: 18px;
+      color: #9aa0a6;
+      flex-shrink: 0;
+      margin-right: 14px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-family: inherit;
+      background: transparent;
+      color: #202124;
+    }
+
+    .search-bar input::placeholder { color: #9aa0a6; }
+
+    .search-bar .clear-x {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #70757a;
+      font-size: 20px;
+      padding: 0 0 0 8px;
+      line-height: 1;
+    }
+
+    .search-bar .clear-x.show { display: block; }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .btn-row button {
+      height: 36px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 4px;
+      background: #f8f9fa;
+      color: #3c4043;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border 0.15s, box-shadow 0.15s, background 0.15s;
+      border: 1px solid #f8f9fa;
+    }
+
+    .btn-row button:hover {
+      border-color: #dadce0;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+      background: #f8f9fa;
+    }
+
+    /* ─── Results Page ─── */
+    #resultsPage { display: none; }
+    #resultsPage.visible { display: block; }
+
+    .results-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 0;
+    }
+
+    .results-logo {
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .results-logo h1 {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+    }
+
+    .results-logo .l-blue   { color: #4285f4; }
+    .results-logo .l-red    { color: #ea4335; }
+    .results-logo .l-yellow { color: #fbbc05; }
+    .results-logo .l-green  { color: #34a853; }
+
+
+    .results-search {
+      width: 100%;
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+
+    .results-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 16px;
+      margin-bottom: 10px;
+    }
+
+    .results-btns button {
+      height: 36px;
+      padding: 0 16px;
+      border: 1px solid #f8f9fa;
+      border-radius: 4px;
+      background: #f8f9fa;
+      color: #3c4043;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .results-btns button:hover {
+      border-color: #dadce0;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    }
+
+    /* ─── Results Meta ─── */
+    .results-meta {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 40px 0;
+    }
+
+    .results-count {
+      font-size: 15px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: #70757a;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .control-select {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #3c4043;
+      user-select: none;
+    }
+
+    .control-select svg {
+      width: 16px;
+      height: 16px;
+      color: #5f6368;
+    }
+
+    .control-select select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      padding: 6px 28px 6px 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #3c4043;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .control-select .chevron {
+      position: absolute;
+      right: 8px;
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      color: #5f6368;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .select-wrap select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      padding: 6px 28px 6px 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #3c4043;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-wrap .chev {
+      position: absolute;
+      right: 8px;
+      pointer-events: none;
+      color: #5f6368;
+    }
+
+    .view-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .view-select svg { width: 16px; height: 16px; color: #5f6368; }
+
+    /* ─── Gallery Grid ─── */
+    .gallery-area {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .gallery-grid .art-item {
+      cursor: pointer;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: opacity 0.15s;
+    }
+
+    .gallery-grid .art-item:hover { opacity: 0.88; }
+
+    .gallery-grid .art-item img {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+      background: #f0f0f0;
+    }
+
+    .gallery-grid .art-item .art-label {
+      padding: 10px 0 0;
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    .gallery-grid .art-item .art-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 0 0;
+    }
+
+    .art-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      border-radius: 12px;
+      background: #e8f0fe;
+      color: #1967d2;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      line-height: 1.5;
+    }
+
+    .art-tag:hover {
+      background: #1967d2;
+      color: #fff;
+    }
+
+    /* ─── Empty / Loading ─── */
+    .empty {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px;
+      text-align: center;
+      color: #5f6368;
+    }
+
+    .empty.visible { display: flex; }
+
+    .empty h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .empty p {
+      font-size: 14px;
+      max-width: 380px;
+      line-height: 1.6;
+    }
+
+    .loader {
+      display: none;
+      justify-content: center;
+      padding: 80px;
+    }
+
+    .loader.visible { display: flex; }
+
+    .loader .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin: 0 4px;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .loader .dot:nth-child(1) { background: #4285f4; animation-delay: 0s; }
+    .loader .dot:nth-child(2) { background: #ea4335; animation-delay: 0.15s; }
+    .loader .dot:nth-child(3) { background: #fbbc05; animation-delay: 0.3s; }
+    .loader .dot:nth-child(4) { background: #34a853; animation-delay: 0.45s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-12px); }
+    }
+
+    /* ─── Lightbox ─── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.88);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 40px;
+    }
+
+    .lightbox.open { display: flex; animation: lbIn 0.2s; }
+
+    @keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .lightbox .lb-caption {
+      color: #fff;
+      font-size: 15px;
+      margin-top: 16px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .lightbox .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+      opacity: 0.7;
+      line-height: 1;
+    }
+
+    .lightbox .lb-close:hover { opacity: 1; }
+
+    .lb-copy {
+      position: absolute;
+      top: 18px;
+      right: 68px;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+      transition: opacity 0.15s, background 0.15s;
+    }
+
+    .lb-copy:hover { opacity: 1; background: rgba(255,255,255,0.22); }
+
+    .lb-copy svg { width: 18px; height: 18px; }
+
+    .lb-copy-toast {
+      position: absolute;
+      top: 64px;
+      right: 24px;
+      background: #34a853;
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .lb-copy-toast.show { opacity: 1; }
+
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+    }
+
+    .lb-arrow:hover { opacity: 1; background: rgba(255,255,255,0.18); }
+
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 640px) {
+      .home-logo h1 { font-size: 56px; }
+      .results-logo h1 { font-size: 40px; }
+      .results-meta, .gallery-area { padding-left: 20px; padding-right: 20px; }
+      .lightbox { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HOME PAGE ─── -->
+  <div id="homePage">
+    <nav id="homeNav">
+      <a href="#" onclick="showAbout(); return false">About</a>
+      <a href="#" onclick="browseAll(); return false">Index</a>
+    </nav>
+
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 0px;">
+      <div class="home-logo" onclick="browseAll()">
+        <h1>
+          <span class="l-blue">J</span><span class="l-red">e</span><span class="l-yellow">s</span><span class="l-blue">s</span><span class="l-green">i</span><span class="l-red">c</span><span class="l-blue">a</span>
+        </h1>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-bar" id="homeSearchBar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" id="homeInput" placeholder="Search..." autocomplete="off" autofocus />
+          <button class="clear-x" id="homeClear" onclick="document.getElementById('homeInput').value=''; this.classList.remove('show'); document.getElementById('homeInput').focus();">&times;</button>
+        </div>
+        <div class="btn-row">
+          <button onclick="doSearch()">Search</button>
+          <button onclick="feelingLucky()">I'm Feeling Lucky</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESULTS PAGE ─── -->
+  <div id="resultsPage">
+    <nav id="resultsNav">
+      <a href="#" onclick="goHome(); return false">Home</a>
+      <a href="#" onclick="showAbout(); return false">About</a>
+      <a href="#" onclick="browseAll(); return false">Index</a>
+    </nav>
+
+    <div class="results-header">
+      <div class="results-logo" onclick="goHome()">
+        <h1><span class="l-blue">J</span><span class="l-red">e</span><span class="l-yellow">s</span><span class="l-blue">s</span><span class="l-green">'</span> <span class="l-red">s</span><span class="l-yellow">e</span><span class="l-blue">l</span><span class="l-green">e</span><span class="l-red">c</span><span class="l-yellow">t</span><span class="l-blue">e</span><span class="l-green">d</span> <span class="l-red">a</span><span class="l-yellow">r</span><span class="l-blue">c</span><span class="l-green">h</span><span class="l-red">i</span><span class="l-yellow">v</span><span class="l-blue">e</span></h1>
+      </div>
+
+      <div class="results-search">
+        <div class="search-bar" id="resultsSearchBar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" id="resultsInput" placeholder="Search..." autocomplete="off" />
+          <button class="clear-x" id="resultsClear" onclick="document.getElementById('resultsInput').value=''; this.classList.remove('show'); document.getElementById('resultsInput').focus();">&times;</button>
+        </div>
+        <div class="results-btns">
+          <button onclick="doSearchFromResults()">Search</button>
+          <button onclick="feelingLuckyFromResults()">I'm Feeling Lucky</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-meta" id="resultsMeta" style="display:none;">
+      <div class="results-count" id="resultsCount"></div>
+      <div class="controls-row">
+        <div class="select-wrap">
+          <select id="sortSelect" onchange="applySortAndView()">
+            <option value="relevance">relevance</option>
+            <option value="newest">newest</option>
+            <option value="random">random</option>
+          </select>
+          <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="view-select">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <div class="select-wrap">
+            <select id="viewSelect" onchange="applySortAndView()">
+              <option value="gallery">gallery</option>
+              <option value="grid">grid</option>
+            </select>
+            <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <h3 id="emptyTitle">No images found</h3>
+      <p id="emptyMsg">Try a different search or add images to your collection folder.</p>
+    </div>
+
+    <div class="gallery-area" id="galleryArea" style="display:none;">
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <!-- ─── LIGHTBOX ─── -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">&times;</button>
+    <button class="lb-copy" id="lbCopy" onclick="copyImage()" title="Copy image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+    </button>
+    <div class="lb-copy-toast" id="lbCopyToast">Copied!</div>
+    <button class="lb-arrow lb-prev" onclick="navLB(-1)">&#8249;</button>
+    <button class="lb-arrow lb-next" onclick="navLB(1)">&#8250;</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script>
+    const homeInput = document.getElementById('homeInput');
+    const homeClear = document.getElementById('homeClear');
+    const resultsInput = document.getElementById('resultsInput');
+    const resultsClear = document.getElementById('resultsClear');
+
+    let allImages = [];
+    let currentImages = [];
+    let lbIdx = 0;
+
+    homeInput.addEventListener('input', () => {
+      homeClear.classList.toggle('show', homeInput.value.length > 0);
+    });
+
+    resultsInput.addEventListener('input', () => {
+      resultsClear.classList.toggle('show', resultsInput.value.length > 0);
+    });
+
+    homeInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+    resultsInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearchFromResults(); });
+
+    function goHome() {
+      document.getElementById('homePage').classList.remove('hidden');
+      document.getElementById('resultsPage').classList.remove('visible');
+      document.getElementById('resultsPage').style.display = 'none';
+      homeInput.value = '';
+      homeClear.classList.remove('show');
+      homeInput.focus();
+    }
+
+    function showResults() {
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('resultsPage').style.display = 'block';
+      document.getElementById('resultsPage').classList.add('visible');
+    }
+
+    function showAbout() {
+      alert('Jess\' selected archive — A personal art collection gallery.\n\nAdd images to your art_collection folder and search through them.');
+    }
+
+    function browseAll() {
+      homeInput.value = '';
+      doSearch();
+    }
+
+    async function doSearch() {
+      const q = homeInput.value.trim();
+      showResults();
+      resultsInput.value = q;
+      resultsClear.classList.toggle('show', q.length > 0);
+      await fetchAndRender(q);
+    }
+
+    async function doSearchFromResults() {
+      const q = resultsInput.value.trim();
+      await fetchAndRender(q);
+    }
+
+    async function fetchAndRender(q) {
+      document.getElementById('loader').classList.add('visible');
+      document.getElementById('galleryArea').style.display = 'none';
+      document.getElementById('emptyState').classList.remove('visible');
+      document.getElementById('resultsMeta').style.display = 'none';
+
+      try {
+        const res = await fetch(`/api/images?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        allImages = data.images;
+        currentImages = [...allImages];
+
+        document.getElementById('loader').classList.remove('visible');
+
+        const countEl = document.getElementById('resultsCount');
+        if (q) {
+          countEl.textContent = `${data.total} result${data.total !== 1 ? 's' : ''} for "${q}"`;
+        } else {
+          countEl.textContent = `${data.total} image${data.total !== 1 ? 's' : ''}`;
+        }
+
+        if (currentImages.length === 0) {
+          document.getElementById('emptyState').classList.add('visible');
+          document.getElementById('emptyTitle').textContent = q ? `No results for "${q}"` : 'No images found';
+          document.getElementById('emptyMsg').textContent = q
+            ? 'Try different keywords or browse all images via Index.'
+            : 'Your collection folder appears to be empty. Add some images to get started.';
+        } else {
+          document.getElementById('resultsMeta').style.display = 'block';
+          document.getElementById('sortSelect').value = 'relevance';
+          renderGallery(currentImages);
+        }
+      } catch {
+        document.getElementById('loader').classList.remove('visible');
+        document.getElementById('emptyState').classList.add('visible');
+        document.getElementById('emptyTitle').textContent = 'Connection error';
+        document.getElementById('emptyMsg').textContent = 'Make sure server.py is running.';
+      }
+    }
+
+    function applySortAndView() {
+      const sort = document.getElementById('sortSelect').value;
+      let sorted = [...allImages];
+
+      if (sort === 'newest') {
+        sorted.reverse();
+      } else if (sort === 'random') {
+        for (let i = sorted.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [sorted[i], sorted[j]] = [sorted[j], sorted[i]];
+        }
+      }
+
+      currentImages = sorted;
+      renderGallery(currentImages);
+    }
+
+    function renderGallery(images) {
+      const grid = document.getElementById('galleryGrid');
+      const view = document.getElementById('viewSelect').value;
+      grid.innerHTML = '';
+
+      if (view === 'grid') {
+        grid.style.display = 'grid';
+        grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(220px, 1fr))';
+        grid.style.gap = '16px';
+        grid.style.flexDirection = '';
+      } else {
+        grid.style.display = 'flex';
+        grid.style.flexDirection = 'column';
+        grid.style.gridTemplateColumns = '';
+        grid.style.gap = '24px';
+      }
+
+      images.forEach((img, i) => {
+        const item = document.createElement('div');
+        item.className = 'art-item';
+        item.onclick = () => openLB(i);
+
+        const pic = document.createElement('img');
+        pic.src = `/images/${encodeURIComponent(img.filename)}`;
+        pic.alt = img.name;
+        pic.loading = 'lazy';
+        pic.onerror = function() { this.parentElement.style.display = 'none'; };
+
+        const label = document.createElement('div');
+        label.className = 'art-label';
+        label.textContent = img.name;
+
+        item.appendChild(pic);
+        item.appendChild(label);
+
+        if (img.tags && img.tags.length > 0) {
+          const tagsDiv = document.createElement('div');
+          tagsDiv.className = 'art-tags';
+          img.tags.forEach(tag => {
+            const pill = document.createElement('span');
+            pill.className = 'art-tag';
+            pill.textContent = tag;
+            pill.onclick = (e) => {
+              e.stopPropagation();
+              resultsInput.value = tag;
+              resultsClear.classList.add('show');
+              fetchAndRender(tag);
+            };
+            tagsDiv.appendChild(pill);
+          });
+          item.appendChild(tagsDiv);
+        }
+
+        grid.appendChild(item);
+      });
+
+      document.getElementById('galleryArea').style.display = 'block';
+    }
+
+    function feelingLucky() {
+      showResults();
+      resultsInput.value = '';
+      resultsClear.classList.remove('show');
+
+      document.getElementById('loader').classList.add('visible');
+      document.getElementById('galleryArea').style.display = 'none';
+      document.getElementById('emptyState').classList.remove('visible');
+      document.getElementById('resultsMeta').style.display = 'none';
+
+      fetch('/api/images')
+        .then(r => r.json())
+        .then(data => {
+          document.getElementById('loader').classList.remove('visible');
+          if (data.images.length > 0) {
+            allImages = data.images;
+            currentImages = [...allImages];
+            openLB(Math.floor(Math.random() * data.images.length));
+          } else {
+            document.getElementById('emptyState').classList.add('visible');
+            document.getElementById('emptyTitle').textContent = 'No images found';
+            document.getElementById('emptyMsg').textContent = 'Add images to your collection folder.';
+          }
+        })
+        .catch(() => {
+          document.getElementById('loader').classList.remove('visible');
+          document.getElementById('emptyState').classList.add('visible');
+        });
+    }
+
+    function feelingLuckyFromResults() {
+      if (currentImages.length > 0) {
+        openLB(Math.floor(Math.random() * currentImages.length));
+      } else {
+        feelingLucky();
+      }
+    }
+
+    function openLB(idx) {
+      lbIdx = idx;
+      const img = currentImages[idx];
+      document.getElementById('lbImg').src = `/images/${encodeURIComponent(img.filename)}`;
+      document.getElementById('lbCaption').textContent = img.name;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function navLB(dir) {
+      lbIdx = (lbIdx + dir + currentImages.length) % currentImages.length;
+      const img = currentImages[lbIdx];
+      document.getElementById('lbImg').src = `/images/${encodeURIComponent(img.filename)}`;
+      document.getElementById('lbCaption').textContent = img.name;
+    }
+
+    async function copyImage() {
+      const img = document.getElementById('lbImg');
+      try {
+        const res = await fetch(img.src);
+        const blob = await res.blob();
+        const pngBlob = await new Promise(resolve => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          ctx.drawImage(img, 0, 0);
+          canvas.toBlob(resolve, 'image/png');
+        });
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': pngBlob })
+        ]);
+        const toast = document.getElementById('lbCopyToast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1500);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('lightbox').classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navLB(-1);
+        if (e.key === 'ArrowRight') navLB(1);
+      } else if (e.key === 'Escape' && document.getElementById('resultsPage').style.display === 'block') {
+        goHome();
+      }
+    });
+
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target === document.getElementById('lightbox')) closeLightbox();
+    });
+  </script>
+</body>
+</html>
