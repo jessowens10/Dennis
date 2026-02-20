@@ -348,25 +348,67 @@
     .gallery-grid .art-item .art-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 5px;
       padding: 6px 0 0;
     }
 
     .art-tag {
       display: inline-block;
-      padding: 2px 8px;
-      font-size: 11px;
-      border-radius: 12px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
       background: #e8f0fe;
       color: #1967d2;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: opacity 0.15s;
       line-height: 1.5;
     }
 
     .art-tag:hover {
-      background: #1967d2;
-      color: #fff;
+      opacity: 0.75;
+    }
+
+    /* ─── Index Page ─── */
+    #indexPage { display: none; }
+    #indexPage.visible { display: block; }
+
+    .index-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 24px;
+    }
+
+    .index-subtitle {
+      font-size: 15px;
+      color: #70757a;
+      margin-top: 4px;
+    }
+
+    .index-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 28px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .index-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      line-height: 1.4;
+    }
+
+    .index-tag:hover {
+      opacity: 0.8;
+      transform: translateY(-1px);
     }
 
     /* ─── Empty / Loading ─── */
@@ -528,6 +570,65 @@
     .lb-prev { left: 20px; }
     .lb-next { right: 20px; }
 
+    /* ─── About Page ─── */
+    #aboutPage { display: none; }
+    #aboutPage.visible { display: block; }
+
+    .about-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 8px;
+    }
+
+    .about-subtitle {
+      font-size: 15px;
+      color: #70757a;
+      margin-top: 4px;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    .cutout-name-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 36px 20px 40px;
+    }
+
+    .cutout-name {
+      display: inline-flex;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .cutout-letter {
+      width: 70px;
+      height: 98px;
+      background-image: url('/assets/sprites.png');
+      background-size: 700px auto;
+      background-repeat: no-repeat;
+      border-radius: 3px;
+      transition: transform 0.15s;
+    }
+
+    .cutout-name:hover .cutout-letter {
+      animation: flip-rows 0.5s steps(1) infinite;
+    }
+
+    .cutout-name:hover .cutout-letter:nth-child(2) { animation-delay: 0.08s; }
+    .cutout-name:hover .cutout-letter:nth-child(3) { animation-delay: 0.04s; }
+    .cutout-name:hover .cutout-letter:nth-child(4) { animation-delay: 0.12s; }
+
+    @keyframes flip-rows {
+      0%      { background-position-y: 0px; }
+      16.67%  { background-position-y: -98px; }
+      33.33%  { background-position-y: -196px; }
+      50%     { background-position-y: -294px; }
+      66.67%  { background-position-y: -392px; }
+      83.33%  { background-position-y: -490px; }
+      100%    { background-position-y: 0px; }
+    }
+
     /* ─── Responsive ─── */
     @media (max-width: 640px) {
       .home-logo h1 { font-size: 56px; }
@@ -543,7 +644,7 @@
   <div id="homePage">
     <nav id="homeNav">
       <a href="#" onclick="showAbout(); return false">About</a>
-      <a href="#" onclick="browseAll(); return false">Index</a>
+      <a href="#" onclick="showIndex(); return false">Index</a>
     </nav>
 
     <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; padding:0 20px;">
@@ -574,7 +675,7 @@
     <nav id="resultsNav">
       <a href="#" onclick="goHome(); return false">Home</a>
       <a href="#" onclick="showAbout(); return false">About</a>
-      <a href="#" onclick="browseAll(); return false">Index</a>
+      <a href="#" onclick="showIndex(); return false">Index</a>
     </nav>
 
     <div class="results-header">
@@ -612,8 +713,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
           <div class="select-wrap">
             <select id="viewSelect" onchange="applySortAndView()">
-              <option value="gallery">gallery</option>
               <option value="grid">grid</option>
+              <option value="gallery">gallery</option>
             </select>
             <svg class="chev" width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </div>
@@ -633,6 +734,43 @@
     <div class="gallery-area" id="galleryArea" style="display:none;">
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
+  </div>
+
+  <!-- ─── INDEX PAGE ─── -->
+  <div id="indexPage">
+    <nav id="indexNav">
+      <a href="#" onclick="goHome(); return false">Home</a>
+      <a href="#" onclick="showAbout(); return false">About</a>
+    </nav>
+
+    <div class="index-header">
+      <div class="results-logo" onclick="goHome()">
+        <h1><span class="l-blue">i</span><span class="l-red">n</span><span class="l-yellow">d</span><span class="l-blue">e</span><span class="l-green">x</span></h1>
+      </div>
+      <p class="index-subtitle">This is an index listing every single keyword Jess has added to her images.</p>
+    </div>
+
+    <div class="index-cloud" id="indexCloud"></div>
+  </div>
+
+  <!-- ─── ABOUT PAGE ─── -->
+  <div id="aboutPage">
+    <nav id="aboutNav">
+      <a href="#" onclick="goHome(); return false">Home</a>
+      <a href="#" onclick="showIndex(); return false">Index</a>
+    </nav>
+
+    <div class="about-header">
+      <div class="results-logo" onclick="goHome()">
+        <h1><span class="l-blue">a</span><span class="l-red">b</span><span class="l-yellow">o</span><span class="l-blue">u</span><span class="l-green">t</span></h1>
+      </div>
+      <p class="about-subtitle">A personal photo archive by Dennis &amp; Jess.</p>
+    </div>
+
+    <div class="cutout-name-wrap">
+      <div class="cutout-name" id="cutoutName"></div>
+    </div>
+
   </div>
 
   <!-- ─── LIGHTBOX ─── -->
@@ -661,6 +799,29 @@
     let currentImages = [];
     let lbIdx = 0;
 
+    const TAG_COLORS = [
+      { bg: '#e88b8b', text: '#4a1010' },
+      { bg: '#a4c98b', text: '#1e3a0e' },
+      { bg: '#e8c170', text: '#5c3d00' },
+      { bg: '#8bb8d4', text: '#0a3352' },
+      { bg: '#c49bd4', text: '#3e1252' },
+      { bg: '#d4a87c', text: '#4a2800' },
+      { bg: '#7cc5b3', text: '#0a3b2e' },
+      { bg: '#d48b8b', text: '#4a1010' },
+      { bg: '#b8b87c', text: '#3a3a0a' },
+      { bg: '#8ba8d4', text: '#0a2852' },
+      { bg: '#d4a0b8', text: '#52102e' },
+      { bg: '#8bc9a0', text: '#0a3b1e' },
+      { bg: '#d4b88b', text: '#523a0a' },
+      { bg: '#a08bd4', text: '#280a52' },
+      { bg: '#8bd4c4', text: '#0a4a3e' },
+      { bg: '#d4948b', text: '#52180a' },
+    ];
+
+    function getImageColor(imageIndex) {
+      return TAG_COLORS[imageIndex % TAG_COLORS.length];
+    }
+
     homeInput.addEventListener('input', () => {
       homeClear.classList.toggle('show', homeInput.value.length > 0);
     });
@@ -672,28 +833,90 @@
     homeInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
     resultsInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearchFromResults(); });
 
-    function goHome() {
-      document.getElementById('homePage').classList.remove('hidden');
+    function hideAllPages() {
+      document.getElementById('homePage').classList.add('hidden');
       document.getElementById('resultsPage').classList.remove('visible');
       document.getElementById('resultsPage').style.display = 'none';
+      document.getElementById('indexPage').classList.remove('visible');
+      document.getElementById('aboutPage').classList.remove('visible');
+    }
+
+    function goHome() {
+      hideAllPages();
+      document.getElementById('homePage').classList.remove('hidden');
       homeInput.value = '';
       homeClear.classList.remove('show');
       homeInput.focus();
     }
 
     function showResults() {
-      document.getElementById('homePage').classList.add('hidden');
+      hideAllPages();
       document.getElementById('resultsPage').style.display = 'block';
       document.getElementById('resultsPage').classList.add('visible');
     }
 
+    const JESS_COLUMNS = [3, 6, 8, 9];
+    const CELL_W = 70;
+    const CELL_H = 98;
+    const SPRITE_ROWS = 6;
+
+    function initCutoutLetters() {
+      const container = document.getElementById('cutoutName');
+      if (container.children.length > 0) return;
+      JESS_COLUMNS.forEach(col => {
+        const div = document.createElement('div');
+        div.className = 'cutout-letter';
+        const startRow = Math.floor(Math.random() * SPRITE_ROWS);
+        div.style.backgroundPositionX = `${-(col * CELL_W)}px`;
+        div.style.backgroundPositionY = `${-(startRow * CELL_H)}px`;
+        container.appendChild(div);
+      });
+    }
+
     function showAbout() {
-      alert('Jess\' selected archive — A personal art collection gallery.\n\nAdd images to your art_collection folder and search through them.');
+      hideAllPages();
+      document.getElementById('aboutPage').classList.add('visible');
+      initCutoutLetters();
     }
 
     function browseAll() {
       homeInput.value = '';
       doSearch();
+    }
+
+    async function showIndex() {
+      hideAllPages();
+      document.getElementById('indexPage').classList.add('visible');
+      const cloud = document.getElementById('indexCloud');
+      cloud.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/images');
+        const data = await res.json();
+
+        data.images.forEach((img, imgIdx) => {
+          const color = getImageColor(imgIdx);
+          if (img.tags && img.tags.length > 0) {
+            img.tags.forEach(tag => {
+              const pill = document.createElement('span');
+              pill.className = 'index-tag';
+              pill.setAttribute('role', 'button');
+              pill.textContent = tag;
+              pill.style.background = color.bg;
+              pill.style.color = color.text;
+              pill.onclick = () => {
+                showResults();
+                resultsInput.value = tag;
+                resultsClear.classList.add('show');
+                fetchAndRender(tag);
+              };
+              cloud.appendChild(pill);
+            });
+          }
+        });
+      } catch {
+        cloud.textContent = 'Could not load tags. Make sure server.py is running.';
+      }
     }
 
     async function doSearch() {
@@ -716,8 +939,15 @@
       document.getElementById('resultsMeta').style.display = 'none';
 
       try {
-        const res = await fetch(`/api/images?q=${encodeURIComponent(q)}`);
-        const data = await res.json();
+        const [searchRes, allRes] = await Promise.all([
+          fetch(`/api/images?q=${encodeURIComponent(q)}`).then(r => r.json()),
+          fetch('/api/images').then(r => r.json()),
+        ]);
+        const fullOrder = allRes.images.map(img => img.filename);
+        searchRes.images.forEach(img => {
+          img._colorIndex = fullOrder.indexOf(img.filename);
+        });
+        const data = searchRes;
         allImages = data.images;
         currentImages = [...allImages];
 
@@ -802,12 +1032,16 @@
         item.appendChild(label);
 
         if (img.tags && img.tags.length > 0) {
+          const colorIdx = img._colorIndex != null ? img._colorIndex : i;
+          const color = getImageColor(colorIdx);
           const tagsDiv = document.createElement('div');
           tagsDiv.className = 'art-tags';
           img.tags.forEach(tag => {
             const pill = document.createElement('span');
             pill.className = 'art-tag';
             pill.textContent = tag;
+            pill.style.background = color.bg;
+            pill.style.color = color.text;
             pill.onclick = (e) => {
               e.stopPropagation();
               resultsInput.value = tag;

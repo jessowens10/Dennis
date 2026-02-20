@@ -135,6 +135,8 @@ class GalleryHandler(SimpleHTTPRequestHandler):
             self.serve_image_list(parsed.query)
         elif path.startswith("/images/"):
             self.serve_art_image(path[8:])
+        elif path.startswith("/assets/"):
+            self.serve_asset(path[8:])
         else:
             self.send_error(404)
 
@@ -180,6 +182,31 @@ class GalleryHandler(SimpleHTTPRequestHandler):
         real_art = os.path.realpath(ART_FOLDER)
         real_file = os.path.realpath(filepath)
         if not real_file.startswith(real_art):
+            self.send_error(403)
+            return
+        content_type = mimetypes.guess_type(filepath)[0] or "application/octet-stream"
+        try:
+            with open(filepath, "rb") as f:
+                content = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(content)))
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.end_headers()
+            self.wfile.write(content)
+        except FileNotFoundError:
+            self.send_error(404)
+
+    def serve_asset(self, filename):
+        filename = urllib.parse.unquote(filename)
+        assets_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+        filepath = os.path.join(assets_dir, filename)
+        if not os.path.isfile(filepath):
+            self.send_error(404)
+            return
+        real_assets = os.path.realpath(assets_dir)
+        real_file = os.path.realpath(filepath)
+        if not real_file.startswith(real_assets):
             self.send_error(403)
             return
         content_type = mimetypes.guess_type(filepath)[0] or "application/octet-stream"
